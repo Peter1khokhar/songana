@@ -1,0 +1,20 @@
+# Dependencies and builds
+node_modules/
+.next/
+out/
+.vercel/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.local.json
+
+# Old pnpm files (the project uses npm and package-lock.json)
+frontend/pnpm-lock.yaml
+frontend/pnpm-workspace.yaml
+
+# Local tooling
+.claude/
+.DS_Store
+*.log

@@ -1,16 +1,19 @@
 const mongoose = require ("mongoose")
 
-async function connectDB(){
+// Reuse one connection: on serverless hosts the module stays warm between requests
+let connection = null
 
-    try{
-        await mongoose.connect(process.env.MONGODB_URI)
-        console.log("database connected successfully")
+function connectDB(){
+    if (!connection) {
+        connection = mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 })
+            .then((m) => { console.log("database connected successfully"); return m })
+            .catch((error) => {
+                connection = null
+                console.error("database error connection:", error.message)
+                throw error
+            })
     }
-    catch(error){
-        console.error("database error connection")
-    }
+    return connection
 }
-
-
 
 module.exports = connectDB
